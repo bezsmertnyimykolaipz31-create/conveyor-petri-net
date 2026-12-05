@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="gentle_olive_eagle" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>gentle_olive_eagle</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Free elements</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.8.1">
+        <petriObject contentVisible="true" index="0" modelId="free" name="Free elements" priority="0" x="0" y="0"/>
+      </toolspecific>
+      <place id="p-p1-1-95364ebd">
+        <name>
+          <text>P1 Генератор 1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-586" y="-168"/>
+        </graphics>
+      </place>
+      <place id="p-p5-00312abf">
+        <name>
+          <text>P5 Генератор секцій</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-584" y="231"/>
+        </graphics>
+      </place>
+      <place id="p-p3-2-7f0d25a8">
+        <name>
+          <text>P3 Генератор 2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="-581" y="28"/>
+        </graphics>
+      </place>
+      <place id="p-p7-75d8def6">
+        <name>
+          <text>P7 Заповнені секції</text>
+        </name>
+        <graphics>
+          <position x="332" y="-67"/>
+        </graphics>
+      </place>
+      <place id="p-p8-13047b38">
+        <name>
+          <text>P8 Порожні секції</text>
+        </name>
+        <graphics>
+          <position x="336" y="230"/>
+        </graphics>
+      </place>
+      <place id="p-p2-1-a2d3f749">
+        <name>
+          <text>P2 Черга 1</text>
+        </name>
+        <graphics>
+          <position x="-223" y="-168"/>
+        </graphics>
+      </place>
+      <place id="p-p6-28f7997e">
+        <name>
+          <text>P6 Доступна секція</text>
+        </name>
+        <graphics>
+          <position x="-221" y="231"/>
+        </graphics>
+      </place>
+      <place id="p-p4-2-d9c14946">
+        <name>
+          <text>P4 Черга 2</text>
+        </name>
+        <graphics>
+          <position x="-219" y="30"/>
+        </graphics>
+      </place>
+      <transition id="t-t3-f766608c">
+        <name>
+          <text>T3 Нова секція</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>10.0</timeDelay>
+          <delayMeanValue>10.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="-400" y="228"/>
+        </graphics>
+      </transition>
+      <transition id="t-t1-1-dd6a30fc">
+        <name>
+          <text>T1 Надходження 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="-401" y="-168"/>
+        </graphics>
+      </transition>
+      <transition id="t-t2-2-b2cf92cc">
+        <name>
+          <text>T2 Надходження 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>7.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="-401" y="31"/>
+        </graphics>
+      </transition>
+      <transition id="t-t4-d0f4535b">
+        <name>
+          <text>T4 Комплектування</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.8.1">
+          <timeDelay>10.0</timeDelay>
+          <delayMeanValue>10.0</delayMeanValue>
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="82" y="-69"/>
+        </graphics>
+      </transition>
+      <transition id="t-t5-fa0c873e">
+        <name>
+          <text>T5 Пропуск секції</text>
+        </name>
+        <graphics>
+          <position x="79" y="228"/>
+        </graphics>
+      </transition>
+      <arc id="arc-b8b34951" source="p-p5-00312abf" target="t-t3-f766608c">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-c3129efd" source="p-p1-1-95364ebd" target="t-t1-1-dd6a30fc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-d392219d" source="p-p3-2-7f0d25a8" target="t-t2-2-b2cf92cc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-93fd968f" source="p-p2-1-a2d3f749" target="t-t4-d0f4535b">
+        <inscription>
+          <text>10</text>
+        </inscription>
+      </arc>
+      <arc id="arc-255b916a" source="p-p4-2-d9c14946" target="t-t4-d0f4535b">
+        <inscription>
+          <text>10</text>
+        </inscription>
+      </arc>
+      <arc id="arc-6e095d9f" source="p-p6-28f7997e" target="t-t4-d0f4535b">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b014533c" source="p-p6-28f7997e" target="t-t5-fa0c873e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-c198b57b" source="t-t3-f766608c" target="p-p5-00312abf">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-9b69fccb" source="t-t3-f766608c" target="p-p6-28f7997e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-a1c612b2" source="t-t1-1-dd6a30fc" target="p-p1-1-95364ebd">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-6f8d89f5" source="t-t1-1-dd6a30fc" target="p-p2-1-a2d3f749">
+        <inscription>
+          <text>5</text>
+        </inscription>
+      </arc>
+      <arc id="arc-23035690" source="t-t2-2-b2cf92cc" target="p-p3-2-7f0d25a8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-608ee53a" source="t-t2-2-b2cf92cc" target="p-p4-2-d9c14946">
+        <inscription>
+          <text>20</text>
+        </inscription>
+      </arc>
+      <arc id="arc-eee21469" source="t-t4-d0f4535b" target="p-p7-75d8def6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-49fccd33" source="t-t5-fa0c873e" target="p-p8-13047b38">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.8.1">
+      <petriObjectLinks/>
+    </toolspecific>
+  </net>
+</pnml>
